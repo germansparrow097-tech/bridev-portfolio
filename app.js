@@ -75,7 +75,7 @@ document.querySelectorAll("[data-filter]").forEach((button) =>
       b.classList.toggle("active", active);
       b.setAttribute("aria-pressed", String(active));
     });
-    document.querySelectorAll(".project").forEach((p) => {
+    document.querySelectorAll(".project").forEach((project) => {
       project.hidden = filter !== "all" && project.dataset.category !== filter;
       if (!project.hidden) {
         count++;

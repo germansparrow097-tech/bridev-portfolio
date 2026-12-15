@@ -4,25 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#030508" />
-    <title>Abdelilah Bri — Creative Developer</title>
+    <title>Abdelilah Bri — Web &amp; Mobile Developer</title>
     <meta
       name="description"
-      content="BriDev's portfolio. Creative interfaces, interactive web experiences, full-stack experiments and Python projects."
+      content="Explore Abdelilah Bri’s React and React Native projects, including AchTari and Masari."
     />
-    <meta property="og:title" content="BriDev — Code with character." />
+    <meta property="og:title" content="Abdelilah Bri — Web &amp; Mobile Developer" />
     <meta
       property="og:description"
-      content="Explore my web development, interactive and Python projects."
+      content="Mobile apps, websites and interactive projects by Abdelilah Bri."
     />
     <meta property="og:type" content="website" />
     <meta
       property="og:image"
-      content="https://germansparrow097-tech.github.io/bridev-portfolio/assets/portrait.jpeg"
+      content="https://germansparrow097-tech.github.io/bridev-portfolio/assets/abdelilah.webp"
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
     <script src="projects.js" defer></script>
-    <script src="app.js" defer></script>
+    <script src="app.js?v=2" defer></script>
     <script src="flow.js" defer></script>
   </head>
   <body>
@@ -56,47 +56,18 @@
       ><a href="#about">About me</a><a href="#contact">Let's talk ↗</a>
     </nav>
     <main>
-      <section class="hero" id="home">
-        <div class="hero-topline">
-          <span class="pill"><i></i> CREATIVE DEVELOPER</span
-          ><span class="mono muted">IDEAS → INTERFACES → EXPERIENCES</span>
-        </div>
-        <div class="hero-heading">
-          <p class="overline">A LITTLE LOGIC. A LOT OF IMAGINATION.</p>
-          <h1>
-            Code with<br /><span class="gradient-text">character.</span
-            ><span class="asterisk code-emblem" aria-hidden="true"
-              ><svg viewBox="0 0 80 64" fill="none" aria-hidden="true">
-                <path class="code-bracket left" d="M25 15 8 32l17 17" />
-                <path class="code-bracket right" d="m55 15 17 17-17 17" />
-                <path class="code-slash" d="m46 11-12 42" />
-                <circle class="code-signal" cx="68" cy="9" r="3" /></svg
-            ></span>
-          </h1>
-        </div>
-        <div class="hero-bottom">
-          <div class="intro-person">
-            <img src="assets/portrait.jpeg" alt="" width="48" height="48" />
-            <div class="intro-identity">
-              <span class="intro-greeting">HEY, I'M</span
-              ><strong>Abdelilah Bri<span>.</span></strong>
-              <p>Web & mobile developer</p>
-            </div>
+      <section class="intro" id="home">
+        <div class="intro-copy">
+          <p class="role">Web &amp; mobile developer</p>
+          <h1>Abdelilah Bri<span>.</span></h1>
+          <p class="bio">I build websites and mobile apps with React, React Native and TypeScript. My recent work helps people connect with neighbors and track job applications.</p>
+          <div class="actions">
+            <a href="#work">View projects <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/germansparrow097-tech" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="hero-description">
-            <strong>I turn ideas into things you can use.</strong
-            ><br />Expressive websites. Thoughtful mobile apps.<br />Creative
-            code, built to connect.
-          </p>
-          <a
-            class="round-link"
-            href="#work"
-            aria-label="Explore selected projects"
-            >↓</a
-          >
         </div>
-        <div class="hero-index mono">
-          <span>SCROLL TO EXPLORE</span><span>PORTFOLIO — 2026</span>
+        <div class="headshot">
+          <img src="assets/abdelilah.webp" alt="Abdelilah Bri" width="940" height="940" fetchpriority="high" />
         </div>
       </section>
       <div class="ticker" aria-hidden="true">
@@ -254,13 +225,10 @@
       <section class="section work" id="work">
         <div class="section-head reveal">
           <div>
-            <p class="overline">01 / SELECTED WORK</p>
-            <h2>Made to be<br /><em>experienced.</em></h2>
+            <p class="overline">01 / PORTFOLIO</p>
+            <h2>Selected <em>work.</em></h2>
           </div>
-          <p>
-            A mix of games, interfaces and full-stack experiments.<br />Different
-            challenges. The same drive to build.
-          </p>
+          <p>Choose a project to see what I built and how it works.</p>
         </div>
         <div class="filters reveal" role="group" aria-label="Filter projects">
           <button class="active" aria-pressed="true" data-filter="all">
@@ -273,6 +241,66 @@
           ><button aria-pressed="false" data-filter="python">Python</button>
         </div>
         <div class="projects">
+          <article class="project reveal" data-category="mobile">
+            <button
+              class="project-cover achtari-cover"
+              data-project="achtari"
+              aria-label="Read about AchTari"
+            >
+              <div class="cover-top mono">
+                <span>MOBILE APP / 006</span><span>DEVICE MOCKUPS</span>
+              </div>
+              <div class="masari-phones achtari-phones">
+                <img
+                  src="assets/achtari-language-mockup.png"
+                  alt="Studio-style phone mockup showing AchTari language selection"
+                  loading="lazy"
+                /><img
+                  src="assets/achtari-services-mockup.png"
+                  alt="Studio-style phone mockup showing AchTari local-services preview"
+                  loading="lazy"
+                />
+              </div>
+              <span class="cover-open" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-info">
+              <div>
+                <h3>AchTari</h3>
+                <p>A multilingual app for sharing neighborhood updates.</p>
+              </div>
+              <span class="mono">REACT NATIVE · EXPO · FIREBASE</span>
+            </div>
+          </article>
+          <article class="project reveal" data-category="mobile">
+            <button
+              class="project-cover masari-cover"
+              data-project="masari"
+              aria-label="Read about Masari mobile app"
+            >
+              <div class="cover-top mono">
+                <span>MOBILE APP / 005</span><span>IN DEVELOPMENT</span>
+              </div>
+              <div class="masari-phones">
+                <img
+                  src="assets/masari-onboarding.png"
+                  alt="Masari French onboarding screen for tracking job applications"
+                  loading="lazy"
+                /><img
+                  src="assets/masari-preferences.png"
+                  alt="Masari job category selection screen"
+                  loading="lazy"
+                />
+              </div>
+              <span class="cover-open" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-info">
+              <div>
+                <h3>Masari</h3>
+                <p>A companion for the job-search journey.</p>
+              </div>
+              <span class="mono">REACT NATIVE · EXPO · TYPESCRIPT</span>
+            </div>
+          </article>
           <article class="project reveal" data-category="interactive">
             <button
               class="project-cover neon-cover"
@@ -297,6 +325,32 @@
                 <p>A little timing. A lot of nerve.</p>
               </div>
               <span class="mono">HTML · CSS · JAVASCRIPT</span>
+            </div>
+          </article>
+          <article class="project reveal" data-category="web">
+            <button
+              class="project-cover product-cover"
+              data-project="products"
+              aria-label="Read about Product Management System"
+            >
+              <div class="cover-top mono">
+                <span>WEB APPLICATION / 003</span><span>LOCAL PROJECT</span>
+              </div>
+              <img
+                class="product-real"
+                src="assets/product-management-real.png"
+                alt="Actual Product Management interface with a demo keyboard record"
+                loading="lazy"
+              /><span class="cover-caption mono"
+                >ACTUAL INTERFACE · DEMO DATA</span
+              ><span class="cover-open" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-info">
+              <div>
+                <h3>Product Management</h3>
+                <p>Every detail in its place.</p>
+              </div>
+              <span class="mono">JAVASCRIPT · LOCAL STORAGE</span>
             </div>
           </article>
           <article class="project reveal" data-category="web">
@@ -345,32 +399,6 @@
               <span class="mono">NODE.JS · EXPRESS · SOCKET.IO</span>
             </div>
           </article>
-          <article class="project reveal" data-category="web">
-            <button
-              class="project-cover product-cover"
-              data-project="products"
-              aria-label="Read about Product Management System"
-            >
-              <div class="cover-top mono">
-                <span>WEB APPLICATION / 003</span><span>LOCAL PROJECT</span>
-              </div>
-              <img
-                class="product-real"
-                src="assets/product-management-real.png"
-                alt="Actual Product Management interface with a demo keyboard record"
-                loading="lazy"
-              /><span class="cover-caption mono"
-                >ACTUAL INTERFACE · DEMO DATA</span
-              ><span class="cover-open" aria-hidden="true">↗</span>
-            </button>
-            <div class="project-info">
-              <div>
-                <h3>Product Management</h3>
-                <p>Every detail in its place.</p>
-              </div>
-              <span class="mono">JAVASCRIPT · LOCAL STORAGE</span>
-            </div>
-          </article>
           <article class="project reveal" data-category="python">
             <button
               class="project-cover python-cover"
@@ -406,66 +434,6 @@
               <span class="mono">PYTHON · TKINTER · TURTLE</span>
             </div>
           </article>
-          <article class="project reveal" data-category="mobile">
-            <button
-              class="project-cover masari-cover"
-              data-project="masari"
-              aria-label="Read about Masari mobile app"
-            >
-              <div class="cover-top mono">
-                <span>MOBILE APP / 005</span><span>IN DEVELOPMENT</span>
-              </div>
-              <div class="masari-phones">
-                <img
-                  src="assets/masari-onboarding.png"
-                  alt="Masari French onboarding screen for tracking job applications"
-                  loading="lazy"
-                /><img
-                  src="assets/masari-preferences.png"
-                  alt="Masari job category selection screen"
-                  loading="lazy"
-                />
-              </div>
-              <span class="cover-open" aria-hidden="true">↗</span>
-            </button>
-            <div class="project-info">
-              <div>
-                <h3>Masari</h3>
-                <p>A companion for the job-search journey.</p>
-              </div>
-              <span class="mono">REACT NATIVE · EXPO · TYPESCRIPT</span>
-            </div>
-          </article>
-          <article class="project reveal" data-category="mobile">
-            <button
-              class="project-cover achtari-cover"
-              data-project="achtari"
-              aria-label="Read about AchTari"
-            >
-              <div class="cover-top mono">
-                <span>MOBILE APP / 006</span><span>DEVICE MOCKUPS</span>
-              </div>
-              <div class="masari-phones achtari-phones">
-                <img
-                  src="assets/achtari-language-mockup.png"
-                  alt="Studio-style phone mockup showing AchTari language selection"
-                  loading="lazy"
-                /><img
-                  src="assets/achtari-services-mockup.png"
-                  alt="Studio-style phone mockup showing AchTari local-services preview"
-                  loading="lazy"
-                />
-              </div>
-              <span class="cover-open" aria-hidden="true">↗</span>
-            </button>
-            <div class="project-info">
-              <div>
-                <h3>AchTari</h3>
-                <p>A neighborhood community mobile app.</p>
-              </div>
-              <span class="mono">REACT NATIVE · EXPO · FIREBASE</span>
-            </div>
-          </article>
         </div>
         <p class="project-note mono">
           AchTari uses AI-assisted device mockups; its original screenshots are
@@ -480,7 +448,7 @@
         <div class="section-head reveal">
           <div>
             <p class="overline">02 / WHAT I BRING</p>
-            <h2>The craft.<br /><em>The toolkit.</em></h2>
+            <h2>My <em>toolkit.</em></h2>
           </div>
           <p>
             I connect what people see with what makes it work.<br />Always
@@ -584,11 +552,11 @@
         <div class="portrait-wrap reveal">
           <div class="portrait-frame">
             <img
-              src="assets/portrait.jpeg"
-              alt="Abdelilah Bri's neon-styled portrait"
+              src="assets/abdelilah.webp"
+              alt="Portrait of Abdelilah Bri"
               loading="lazy"
-              width="1254"
-              height="1254"
+              width="940"
+              height="940"
             />
             <div class="portrait-label mono">
               <span>THE PERSON BEHIND THE PIXELS</span><span>↗</span>
@@ -604,19 +572,15 @@
         </div>
         <div class="about-copy reveal">
           <p class="overline">03 / A BIT ABOUT ME</p>
-          <h2>Curiosity is<br />my <em>default.</em></h2>
+          <h2>About <em>me.</em></h2>
           <p class="about-lead">
-            I'm Abdelilah Bri. I like the place where creative ideas meet
-            working code.
+            I’m a developer based in Kenitra, Morocco. I work on both web and mobile interfaces.
           </p>
           <p>
-            I build web interfaces and mobile apps, explore full-stack
-            development, and experiment with Python. My projects range from a
-            browser game to a chat prototype and everyday tools.
+            On AchTari, I worked on the mobile experience in Arabic, French and English. One challenge was making the layout read naturally from right to left while keeping phone numbers easy to enter.
           </p>
           <p>
-            For me, every project is a chance to understand something better —
-            and make something that feels a little more considered.
+            I also build smaller projects to explore how things work, from collision detection in a browser game to real-time chat.
           </p>
           <a
             class="text-link"
@@ -670,9 +634,9 @@
           <span></span><span></span><span></span><span></span><span></span
           ><span></span>
         </div>
-        <p class="overline reveal">04 / YOUR NEXT IDEA STARTS HERE</p>
+        <p class="overline reveal">04 / CONTACT</p>
         <h2 class="reveal">
-          Got a spark?<br />Let's <em>build it.</em
+          Let’s <em>talk.</em
           ><span class="fire-star code-emblem" aria-hidden="true"
             ><svg viewBox="0 0 80 64" fill="none" aria-hidden="true">
               <path class="code-bracket left" d="M25 15 8 32l17 17" />
@@ -682,8 +646,7 @@
           ></span>
         </h2>
         <p class="reveal">
-          A website. An interface. Something that doesn't exist yet.<br />I'd
-          love to hear what you have in mind.
+          I’m open to developer roles, paid internships and freelance projects.<br />Send me a message on Instagram or explore my code on GitHub.
         </p>
         <a
           class="contact-button reveal"
