@@ -82,11 +82,15 @@ void main(){
     clock = 0,
     fire = 0,
     targetFire = 0,
+    targetX = 0.5,
+    targetY = 0.5,
     mx = 0.5,
     my = 0.5;
   function resize() {
     const ratio = Math.min(devicePixelRatio || 1, 1.25);
-    const scale = innerWidth < 700 ? 0.75 : 1;
+    // Keep the soft background below 1.4 million pixels on large screens.
+    const budget = Math.sqrt(1400000 / (innerWidth * innerHeight)) / ratio;
+    const scale = Math.min(innerWidth < 700 ? 0.75 : 1, budget);
     canvas.width = Math.round(innerWidth * ratio * scale);
     canvas.height = Math.round(innerHeight * ratio * scale);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -106,6 +110,8 @@ void main(){
     if (now - last >= 32) {
       clock += Math.min((now - last) / 1000, 0.05);
       last = now;
+      mx += (targetX - mx) * 0.16;
+      my += (targetY - my) * 0.16;
       fire += (targetFire - fire) * 0.045;
       draw();
     }
@@ -123,15 +129,16 @@ void main(){
   window.addEventListener(
     "pointermove",
     (e) => {
-      if (!paused) {
-        mx = e.clientX / innerWidth;
-        my = 1 - e.clientY / innerHeight;
+      if (!paused && e.pointerType !== "touch") {
+        targetX = e.clientX / innerWidth;
+        targetY = 1 - e.clientY / innerHeight;
       }
     },
     { passive: true },
   );
   window.addEventListener("portfolio-motion", (e) => {
     paused = e.detail.paused;
+    if (paused) fire = targetFire;
     sync();
   });
   window.addEventListener("portfolio-ignite", (e) => {

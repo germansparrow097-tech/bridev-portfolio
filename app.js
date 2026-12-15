@@ -1,21 +1,45 @@
 "use strict";
 document.documentElement.classList.add("js");
 const $ = (selector) => document.querySelector(selector);
-let motionPaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+let motionPaused = reduced.matches;
 function setMotion(paused) {
   motionPaused = paused;
   document.documentElement.classList.toggle("motion-paused", paused);
-  $("#motion-toggle").textContent = paused ? "Resume motion" : "Pause motion";
-  $("#motion-toggle").setAttribute("aria-pressed", String(paused));
-  window.dispatchEvent(
-    new CustomEvent("portfolio-motion", { detail: { paused } }),
-  );
+  const label = paused ? "Resume motion" : "Pause motion";
+  $("#motion-toggle").textContent = label;
+  $(".motion-switch").title = label;
+  $(".motion-switch").setAttribute("aria-label", label);
+  window.dispatchEvent(new CustomEvent("portfolio-motion", { detail: { paused } }));
 }
+try {
+  motionPaused ||= localStorage.getItem("bridev-pause") === "yes";
+} catch { /* Storage may be blocked. */ }
 setMotion(motionPaused);
-$("#motion-toggle").addEventListener("click", () => setMotion(!motionPaused));
-matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) =>
-  setMotion(e.matches),
-);
+document.querySelectorAll("#motion-toggle, .motion-switch").forEach((button) => {
+  button.addEventListener("click", () => {
+    setMotion(!motionPaused);
+    try {
+      localStorage.setItem("bridev-pause", motionPaused ? "yes" : "no");
+    } catch { /* The current page still honors the choice. */ }
+  });
+});
+reduced.addEventListener("change", (event) => setMotion(event.matches));
+
+// Keep one accessible heading while revealing each letter in sequence.
+const nameHeading = $(".intro h1");
+if (!motionPaused) {
+  const name = nameHeading.textContent;
+  nameHeading.setAttribute("aria-label", name);
+  nameHeading.replaceChildren(...Array.from(name, (char, i) => {
+    const letter = document.createElement("span");
+    letter.setAttribute("aria-hidden", "true");
+    letter.textContent = char === " " ? "\u00a0" : char;
+    letter.style.animationDelay = i * 32 + "ms";
+    return letter;
+  }));
+}
 const reveal = new IntersectionObserver(
   (entries) =>
     entries.forEach((entry) => {
@@ -46,7 +70,10 @@ mobileNav
   .querySelectorAll("a")
   .forEach((a) => a.addEventListener("click", closeMenu));
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeMenu();
+  if (e.key === "Escape" && !mobileNav.hidden) {
+    closeMenu();
+    toggle.focus();
+  }
 });
 let ticking = false;
 function updateReadingProgress() {
@@ -66,6 +93,9 @@ window.addEventListener(
   { passive: true },
 );
 updateReadingProgress();
+if ("ResizeObserver" in window) {
+  new ResizeObserver(updateReadingProgress).observe(document.body);
+}
 document.querySelectorAll("[data-filter]").forEach((button) =>
   button.addEventListener("click", () => {
     const filter = button.dataset.filter;
@@ -80,6 +110,12 @@ document.querySelectorAll("[data-filter]").forEach((button) =>
       if (!project.hidden) {
         count++;
         project.classList.add("visible");
+        if (!motionPaused && project.animate) {
+          project.animate(
+            [{ opacity: 0.4, translate: "0 10px" }, { opacity: 1, translate: "0 0" }],
+            { duration: 280, delay: (count - 1) * 35, easing: "ease-out", fill: "backwards" },
+          );
+        }
       }
     });
     $("#filter-status").textContent =
@@ -128,6 +164,7 @@ document.querySelectorAll("[data-project]").forEach((button) =>
     if (project.url) link.href = project.url;
     else link.removeAttribute("href");
     dialog.showModal();
+    dialog.scrollTop = 0;
     document.body.style.overflow = "hidden";
   }),
 );
@@ -159,3 +196,70 @@ $("#ignite").addEventListener("click", () => {
     new CustomEvent("portfolio-ignite", { detail: { ignited } }),
   );
 });
+
+// Limit pointer work to one paint per frame. Touch and keyboard keep stable targets.
+const halo = document.createElement("div");
+halo.className = "pointer-halo";
+halo.setAttribute("aria-hidden", "true");
+document.body.append(halo);
+const magnetic = ".actions a, .nav-contact, .contact > a";
+let activeTarget = null;
+let pointerFrame = 0;
+let latestPointer;
+function clearPointer() {
+  cancelAnimationFrame(pointerFrame);
+  pointerFrame = 0;
+  activeTarget?.classList.remove("tracking");
+  activeTarget = null;
+  halo.classList.remove("tracking");
+}
+function paintPointer() {
+  pointerFrame = 0;
+  const { target, clientX, clientY } = latestPointer;
+  const next = target.closest(magnetic + ", .project-cover");
+  if (activeTarget !== next) {
+    activeTarget?.classList.remove("tracking");
+    activeTarget = next;
+  }
+  const box = next?.getBoundingClientRect();
+  halo.style.transform = `translate3d(${clientX}px,${clientY}px,0)`;
+  halo.classList.add("tracking");
+  if (!box || !box.width || !box.height) return;
+  const x = (clientX - box.left) / box.width - 0.5;
+  const y = (clientY - box.top) / box.height - 0.5;
+  if (next.matches(".project-cover")) {
+    next.style.setProperty("--tilt-x", -y * 7 + "deg");
+    next.style.setProperty("--tilt-y", x * 8 + "deg");
+    next.style.setProperty("--light-x", (x + 0.5) * 100 + "%");
+    next.style.setProperty("--light-y", (y + 0.5) * 100 + "%");
+  } else {
+    next.style.setProperty("--pull-x", x * 9 + "px");
+    next.style.setProperty("--pull-y", y * 6 + "px");
+  }
+  next.classList.add("tracking");
+}
+document.addEventListener("pointermove", (event) => {
+  if (motionPaused || !finePointer.matches || event.pointerType === "touch" || dialog.open) return;
+  latestPointer = event;
+  if (!pointerFrame) pointerFrame = requestAnimationFrame(paintPointer);
+}, { passive: true });
+document.documentElement.addEventListener("pointerleave", clearPointer);
+window.addEventListener("blur", clearPointer);
+window.addEventListener("portfolio-motion", clearPointer);
+finePointer.addEventListener("change", clearPointer);
+document.addEventListener("keydown", clearPointer);
+document.addEventListener("click", clearPointer);
+window.addEventListener("scroll", () => {
+  if (activeTarget || pointerFrame) clearPointer();
+}, { passive: true });
+
+// Slide the underline between desktop navigation links.
+const nav = $(".site-header nav");
+function markLink(event) {
+  const link = event.target.closest("a");
+  if (!link) return;
+  nav.style.setProperty("--left", link.offsetLeft + "px");
+  nav.style.setProperty("--length", link.offsetWidth + "px");
+}
+nav.addEventListener("pointerover", markLink);
+nav.addEventListener("focusin", markLink);
