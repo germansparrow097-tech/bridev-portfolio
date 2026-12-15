@@ -4,7 +4,7 @@ An animated portfolio featuring web development, interactive work and Python exp
 
 Run locally: `python -m http.server 8766 --bind 127.0.0.1`, then open http://127.0.0.1:8766.
 
-No build or installation is required. Google Fonts supplies typography with local system fallbacks. The site contains project filters, project-detail dialogs, responsive navigation, skill accordions, blue/fire background modes and a motion toggle. It respects reduced-motion preferences.
+No build or installation is required. Google Fonts supplies typography with local system fallbacks. The site contains project filters, project-detail dialogs, responsive navigation, skill accordions, blue/indigo background modes and a motion toggle. It respects reduced-motion preferences.
 
 Neon Runner links to its public repository. Other featured projects are identified as local prototypes or learning exercises. Project artwork is illustrative except for the Neon Runner screenshot. No private contact details, credentials, analytics or invented client claims are included.
 

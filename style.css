@@ -602,7 +602,7 @@ h2 em {
 }
 .python-cover {
   background:
-    radial-gradient(ellipse at 70% 50%, #34300966, transparent 70%), #131208;
+    radial-gradient(ellipse at 70% 50%, #16477788, transparent 70%), #071322;
 }
 .python-art {
   position: absolute;
@@ -617,20 +617,20 @@ h2 em {
 }
 .code-line {
   font: clamp(10px, 1.25vw, 17px) / 2 monospace;
-  color: #c9cbab;
+  color: #d2e6fb;
   white-space: nowrap;
 }
 .code-line > span {
   font-size: 10px;
-  color: #666850;
+  color: #809ab8;
   padding-right: 20px;
 }
 .code-line b {
-  color: #e6ca74;
+  color: #7ddcff;
   font-weight: 400;
 }
 .code-line em {
-  color: #9ec28a;
+  color: #91eadb;
   font-style: normal;
 }
 .terminal-result {
@@ -638,10 +638,10 @@ h2 em {
   border-top: 1px solid #ffffff17;
   padding-top: 20px;
   font: 13px monospace;
-  color: #b5b594;
+  color: #aec8df;
 }
 .terminal-result i {
-  color: #e6ca74;
+  color: #7ddcff;
   font-style: normal;
   margin-right: 15px;
 }
@@ -650,7 +650,7 @@ h2 em {
   width: 7px;
   height: 13px;
   margin-left: 5px;
-  background: #e6ca74;
+  background: #7ddcff;
   vertical-align: middle;
   animation: pulse 1.4s infinite;
 }
@@ -858,13 +858,13 @@ h2 em {
   margin: 0 auto 30px;
 }
 .contact h2 em {
-  background: linear-gradient(120deg, #fff2c6, #ffa665, #f36345);
+  background: linear-gradient(120deg, #d9f6ff, #79d5ff, #798dff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .contact > p:not(.overline) {
-  color: #a9a6a6;
+  color: #b6c6da;
   font-size: 14px;
   line-height: 1.85;
 }
@@ -888,22 +888,22 @@ h2 em {
 }
 .contact > .contact-button {
   margin-top: 15px;
-  border-color: #efad7055;
-  background: linear-gradient(130deg, #553426, #17110f);
+  border-color: #69caff66;
+  background: linear-gradient(130deg, #123e60, #0a1b30);
 }
 .contact-button span {
   font-size: 20px;
 }
-.fire-star {
+.contact-emblem {
   position: absolute;
   right: -90px;
   top: 40px;
   font-size: 74px;
-  color: #ff9e65;
-  text-shadow: 0 0 60px #ff5a3380;
+  color: #89d8ff;
+  text-shadow: 0 0 60px #49a8ff80;
   animation: rotate 20s linear infinite;
 }
-.ember-field {
+.light-field {
   position: absolute;
   left: 10%;
   right: 10%;
@@ -911,36 +911,36 @@ h2 em {
   bottom: 80px;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(ellipse at 50% 85%, #df54200d, transparent 60%);
+  background: radial-gradient(ellipse at 50% 85%, #278dff18, transparent 60%);
 }
-.ember-field span {
+.light-field span {
   position: absolute;
   bottom: 0;
   left: 20%;
   width: 3px;
   height: 5px;
-  background: #ffb482;
+  background: #a4eeff;
   border-radius: 50%;
-  box-shadow: 0 0 14px #ff681e;
-  animation: ember 9s linear infinite;
+  box-shadow: 0 0 14px #38baff;
+  animation: drift 9s linear infinite;
 }
-.ember-field span:nth-child(2) {
+.light-field span:nth-child(2) {
   left: 80%;
   animation-delay: -2s;
 }
-.ember-field span:nth-child(3) {
+.light-field span:nth-child(3) {
   left: 35%;
   animation-delay: -4s;
 }
-.ember-field span:nth-child(4) {
+.light-field span:nth-child(4) {
   left: 64%;
   animation-delay: -6s;
 }
-.ember-field span:nth-child(5) {
+.light-field span:nth-child(5) {
   left: 10%;
   animation-delay: -3s;
 }
-.ember-field span:nth-child(6) {
+.light-field span:nth-child(6) {
   left: 90%;
   animation-delay: -7s;
 }
@@ -958,13 +958,13 @@ h2 em {
   background: none;
   border: 0;
   font: 8px monospace;
-  color: #ac9283;
+  color: #a1b9dc;
   letter-spacing: 1px;
   padding: 12px;
 }
 .contact-bottom button span {
   margin-left: 12px;
-  color: #ffa577;
+  color: #a1aeff;
   font-size: 18px;
 }
 footer {
@@ -1110,7 +1110,7 @@ dialog a[hidden] {
     opacity: 0.4;
   }
 }
-@keyframes ember {
+@keyframes drift {
   0% {
     transform: translate(0, 0);
     opacity: 0;
@@ -1225,7 +1225,7 @@ dialog a[hidden] {
   .contact h2 {
     letter-spacing: -4px;
   }
-  .fire-star {
+  .contact-emblem {
     right: -55px;
     font-size: 45px;
   }
@@ -1503,7 +1503,7 @@ dialog a[hidden] {
     letter-spacing: -3px;
     line-height: 1.12;
   }
-  .fire-star {
+  .contact-emblem {
     right: -14px;
     top: -30px;
     font-size: 35px;
@@ -1605,14 +1605,14 @@ dialog a[hidden] {
   width: 100px;
   height: 80px;
 }
-.fire-star.code-emblem {
+.contact-emblem.code-emblem {
   width: 75px;
   height: 60px;
 }
 .instagram-link {
   margin-left: 14px;
-  background: linear-gradient(130deg, #35274e, #18101d) !important;
-  border-color: #bb82d855 !important;
+  background: linear-gradient(130deg, #242e61, #101931) !important;
+  border-color: #93a3ff66 !important;
 }
 .about-instagram {
   margin-left: 25px;
@@ -1659,7 +1659,7 @@ dialog a[hidden] {
     right: 0;
     top: -40px;
   }
-  .fire-star.code-emblem {
+  .contact-emblem.code-emblem {
     width: 44px;
     height: 35px;
     right: -4px;
@@ -1775,15 +1775,15 @@ dialog a[hidden] {
   color: #dce7f5;
   text-shadow: 0 0 28px #8cbdff18;
 }
-#ignite span {
+#palette span {
   display: inline-block;
   font: 600 14px monospace;
   letter-spacing: -2px;
-  color: #f8ae79;
+  color: #9fabff;
   padding-left: 4px;
   transition: transform 0.3s;
 }
-#ignite:hover span {
+#palette:hover span {
   transform: translateX(4px);
 }
 @media (max-width: 700px) {
@@ -2378,4 +2378,14 @@ footer a:hover, footer button:hover { color: var(--blue); }
   .site-header nav { gap: 20px; }
   .motion-switch { margin-right: 0; }
   .intro h1 { font-size: 7vw; }
+}
+
+/* The alternate palette also works when WebGL is unavailable. */
+.indigo .ambient {
+  background: radial-gradient(ellipse at 12% 40%, #27368b50, transparent 55%),
+              radial-gradient(ellipse at 94% 65%, #5635b842, transparent 58%);
+}
+.contact > .contact-button:hover, .contact > .contact-button:focus-visible {
+  border-color: #a2d8ff !important;
+  box-shadow: 0 5px 32px #4b9bff30;
 }

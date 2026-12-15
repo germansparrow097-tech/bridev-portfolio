@@ -185,15 +185,16 @@ dialog.addEventListener("close", () => {
   document.body.style.overflow = "";
   projectTrigger?.focus({ preventScroll: true });
 });
-let ignited = false;
-$("#ignite").addEventListener("click", () => {
-  ignited = !ignited;
-  $("#ignite").setAttribute("aria-pressed", String(ignited));
-  $("#ignite").innerHTML = ignited
+let indigo = false;
+$("#palette").addEventListener("click", () => {
+  indigo = !indigo;
+  document.documentElement.classList.toggle("indigo", indigo);
+  $("#palette").setAttribute("aria-pressed", String(indigo));
+  $("#palette").innerHTML = indigo
     ? 'RETURN TO BLUE <span aria-hidden="true">&lt;/&gt;</span>'
-    : 'IGNITE THE BACKGROUND <span aria-hidden="true">&lt;/&gt;</span>';
+    : 'SWITCH TO INDIGO <span aria-hidden="true">&lt;/&gt;</span>';
   window.dispatchEvent(
-    new CustomEvent("portfolio-ignite", { detail: { ignited } }),
+    new CustomEvent("portfolio-palette", { detail: { indigo } }),
   );
 });
 

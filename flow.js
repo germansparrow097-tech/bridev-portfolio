@@ -14,7 +14,7 @@
   const vertex =
     "attribute vec2 position;void main(){gl_Position=vec4(position,0.,1.);}";
   const fragment = `precision mediump float;
-uniform vec2 resolution;uniform float time;uniform float fire;uniform vec2 pointer;
+uniform vec2 resolution;uniform float time;uniform float blendAmount;uniform vec2 pointer;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(.8,-.6,.6,.8);for(int i=0;i<4;i++){v+=a*noise(p);p=m*p*2.04+vec2(3.4,1.7);a*=.5;}return v;}
@@ -30,9 +30,9 @@ void main(){
  float curl=exp(-abs(dist+.1*sin(uv.x*6.+n*4.+t))*20.);
  float brightness=(ribbon*.62+haze*.17+curl*.14)*(.35+edge*.9);
  float side=pow(abs(uv.x-.5)*2.,.65);brightness*=.28+side*.9;
- vec3 blue=vec3(.015,.40,.62);vec3 orange=vec3(1.,.25,.045);vec3 color=mix(blue,orange,fire);
+ vec3 blue=vec3(.015,.40,.62);vec3 violet=vec3(.32,.30,1.);vec3 color=mix(blue,violet,blendAmount);
  vec3 col=vec3(.009,.015,.025)+color*brightness;
- col+=mix(vec3(.1,.55,.78),vec3(1.,.65,.23),fire)*pow(ribbon,4.)*edge*.19;
+ col+=mix(vec3(.1,.55,.78),vec3(.56,.78,1.),blendAmount)*pow(ribbon,4.)*edge*.19;
  col*=.82+.18*noise(uv*600.);gl_FragColor=vec4(col,1.);
 }`;
   function shader(type, source) {
@@ -71,7 +71,7 @@ void main(){
   const loc = {
     resolution: gl.getUniformLocation(program, "resolution"),
     time: gl.getUniformLocation(program, "time"),
-    fire: gl.getUniformLocation(program, "fire"),
+    blendAmount: gl.getUniformLocation(program, "blendAmount"),
     pointer: gl.getUniformLocation(program, "pointer"),
   };
   let paused = document.documentElement.classList.contains("motion-paused"),
@@ -80,8 +80,8 @@ void main(){
     frameId = 0,
     last = 0,
     clock = 0,
-    fire = 0,
-    targetFire = 0,
+    blendAmount = 0,
+    targetMix = 0,
     targetX = 0.5,
     targetY = 0.5,
     mx = 0.5,
@@ -100,7 +100,7 @@ void main(){
     if (lost) return;
     gl.uniform2f(loc.resolution, canvas.width, canvas.height);
     gl.uniform1f(loc.time, clock);
-    gl.uniform1f(loc.fire, fire);
+    gl.uniform1f(loc.blendAmount, blendAmount);
     gl.uniform2f(loc.pointer, mx, my);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
@@ -112,7 +112,7 @@ void main(){
       last = now;
       mx += (targetX - mx) * 0.16;
       my += (targetY - my) * 0.16;
-      fire += (targetFire - fire) * 0.045;
+      blendAmount += (targetMix - blendAmount) * 0.045;
       draw();
     }
     frameId = requestAnimationFrame(tick);
@@ -138,13 +138,13 @@ void main(){
   );
   window.addEventListener("portfolio-motion", (e) => {
     paused = e.detail.paused;
-    if (paused) fire = targetFire;
+    if (paused) blendAmount = targetMix;
     sync();
   });
-  window.addEventListener("portfolio-ignite", (e) => {
-    targetFire = e.detail.ignited ? 1 : 0;
+  window.addEventListener("portfolio-palette", (e) => {
+    targetMix = e.detail.indigo ? 1 : 0;
     if (paused) {
-      fire = targetFire;
+      blendAmount = targetMix;
       draw();
     }
   });
